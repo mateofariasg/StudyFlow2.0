@@ -34,7 +34,9 @@ export default function NotificationPanel({ open, onClose }) {
                 onClick={() => markRead(n.id)}
               >
                 {!n.read && <div className="notif-unread-dot" />}
-                <div className="notif-title">{n.title}</div>
+                <div className="notif-title">
+                  <i className={n.icon || 'ri-notification-3-line'} /> {n.title}
+                </div>
                 <div className="notif-msg">{n.msg}</div>
                 <div className="notif-time">{timeAgo(n.timestamp)}</div>
               </div>

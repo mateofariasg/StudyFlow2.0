@@ -38,10 +38,8 @@ export const VIEW_TITLES = {
 };
 
 // Enlaces del desarrollador (barra lateral).
-// OJO: LinkedIn sigue con el marcador de posición que ya tenía el proyecto;
-// reemplaza "TU_LINKEDIN" por tu URL real.
 export const DEV_LINKS = [
   { title: 'Instagram', href: 'https://instagram.com/matt_23g', icon: 'ri-instagram-line' },
-  { title: 'GitHub', href: 'https://github.com/mateofariasjmv-lgtm', icon: 'ri-github-line' },
-  { title: 'LinkedIn', href: 'TU_LINKEDIN', icon: 'ri-linkedin-box-line' },
+  { title: 'GitHub', href: 'https://github.com/mateofariasg', icon: 'ri-github-line' },
+  { title: 'LinkedIn', href: 'https://www.linkedin.com/in/mateofariasg/', icon: 'ri-linkedin-box-line' },
 ];

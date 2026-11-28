@@ -24,12 +24,12 @@ export default function CornellTemplate({ onSaved }) {
         Sistema de apuntes estructurado: ideas clave, notas detalladas y un resumen final.
       </div>
       <div className="mt-field">
-        <label>📚 Materia / Tema</label>
+        <label><i className="ri-book-open-line" /> Materia / Tema</label>
         <input id="cor-topic" className="field-input" placeholder="Ej: Historia — Revolución Francesa" {...bind('topic')} />
       </div>
       <div className="cornell-grid">
         <div className="cornell-cues">
-          <div className="cornell-label">💡 Ideas clave / Preguntas</div>
+          <div className="cornell-label"><i className="ri-lightbulb-line" /> Ideas clave / Preguntas</div>
           <textarea
             id="cor-cues"
             className="field-input"
@@ -38,7 +38,7 @@ export default function CornellTemplate({ onSaved }) {
           />
         </div>
         <div className="cornell-notes">
-          <div className="cornell-label">📝 Apuntes detallados</div>
+          <div className="cornell-label"><i className="ri-file-edit-line" /> Apuntes detallados</div>
           <textarea
             id="cor-notes"
             className="field-input"
@@ -48,7 +48,7 @@ export default function CornellTemplate({ onSaved }) {
         </div>
       </div>
       <div className="cornell-summary">
-        <div className="cornell-label">📌 Resumen</div>
+        <div className="cornell-label"><i className="ri-pushpin-line" /> Resumen</div>
         <textarea
           id="cor-summary"
           className="field-input"

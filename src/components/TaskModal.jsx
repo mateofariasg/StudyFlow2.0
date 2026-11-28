@@ -12,11 +12,12 @@ const EMPTY = {
   dueDate: '',
 };
 
-function defaultDue() {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  tomorrow.setHours(23, 59, 0, 0);
-  return toLocalInput(tomorrow);
+/** Fecha propuesta: el día elegido o, si no hay, mañana. Siempre a las 23:59. */
+function defaultDue(day) {
+  const due = day ? new Date(day) : new Date();
+  if (!day) due.setDate(due.getDate() + 1);
+  due.setHours(23, 59, 0, 0);
+  return toLocalInput(due);
 }
 
 export default function TaskModal() {
@@ -45,7 +46,7 @@ export default function TaskModal() {
         dueDate: t.dueDate ? toLocalInput(t.dueDate) : '',
       });
     } else {
-      setForm({ ...EMPTY, dueDate: defaultDue() });
+      setForm({ ...EMPTY, dueDate: defaultDue(modal.day) });
     }
     textRef.current?.focus();
     // Solo al abrir / cambiar de tarea; no queremos pisar lo que el usuario escribe.
@@ -114,17 +115,17 @@ export default function TaskModal() {
             <div className="field-group">
               <label>Prioridad</label>
               <select className="field-input" id="task-priority" value={form.priority} onChange={set('priority')}>
-                <option value="alta">🔴 Alta</option>
-                <option value="media">🟡 Media</option>
-                <option value="baja">🟢 Baja</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
               </select>
             </div>
             <div className="field-group">
               <label>Categoría</label>
               <select className="field-input" id="task-category" value={form.category} onChange={set('category')}>
-                <option value="Académica">📚 Académica</option>
-                <option value="Personal">👤 Personal</option>
-                <option value="Proyecto">🚀 Proyecto</option>
+                <option value="Académica">Académica</option>
+                <option value="Personal">Personal</option>
+                <option value="Proyecto">Proyecto</option>
               </select>
             </div>
           </div>

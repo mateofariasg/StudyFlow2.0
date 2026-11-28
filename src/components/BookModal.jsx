@@ -103,9 +103,9 @@ export default function BookModal({ open, book, onClose, onSave }) {
           <div className="field-group">
             <label>Estado</label>
             <select className="field-input" id="book-status" value={form.status} onChange={set('status')}>
-              <option value="quiero">📌 Quiero leer</option>
-              <option value="leyendo">📖 Leyendo</option>
-              <option value="completado">✅ Completado</option>
+              <option value="quiero">Quiero leer</option>
+              <option value="leyendo">Leyendo</option>
+              <option value="completado">Completado</option>
             </select>
           </div>
           <div className="field-group">

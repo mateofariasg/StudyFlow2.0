@@ -4,12 +4,12 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import MethodModal from '../components/MethodModal.jsx';
+import CustomTechniqueModal from '../components/CustomTechniqueModal.jsx';
+import StepsModal from '../components/StepsModal.jsx';
 
 const DIFFICULTY = ['Fácil', 'Intermedio', 'Avanzado'];
 
-function TechniqueCard({ t, favorite, onFavorite, onUse }) {
-  const [open, setOpen] = useState(false);
-
+function TechniqueCard({ t, favorite, onFavorite, onSteps, onUse }) {
   return (
     <div className={`technique-card${favorite ? ' favorited' : ''}`}>
       <div className="tc-top">
@@ -26,13 +26,13 @@ function TechniqueCard({ t, favorite, onFavorite, onUse }) {
         {[1, 2, 3].map((d) => <div key={d} className={`diff-dot${d <= t.difficulty ? ' filled' : ''}`} />)}
         <span className="diff-label">{DIFFICULTY[t.difficulty - 1]}</span>
       </div>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div className="technique-actions">
         <button
           className="btn-secondary"
           style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem', padding: 7 }}
-          onClick={() => setOpen((o) => !o)}
+          onClick={onSteps}
         >
-          <i className="ri-list-check" /> {open ? 'Ocultar' : 'Ver pasos'}
+          <i className="ri-list-check" /> Ver pasos
         </button>
         <button
           className="btn-primary"
@@ -41,9 +41,6 @@ function TechniqueCard({ t, favorite, onFavorite, onUse }) {
         >
           <i className="ri-play-fill" /> Usar
         </button>
-      </div>
-      <div className={`technique-steps${open ? ' open' : ''}`}>
-        <ol>{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       </div>
     </div>
   );
@@ -61,6 +58,8 @@ export default function StudyView() {
   const [custom, setCustom] = useState([]); // las personalizadas viven solo en la sesión, como antes
   const [onlyFav, setOnlyFav] = useState(false);
   const [openMethod, setOpenMethod] = useState(null);
+  const [creating, setCreating] = useState(false);
+  const [stepsOf, setStepsOf] = useState(null); // técnica cuyos pasos se muestran
   const [form, setForm] = useState({ method: TECHNIQUES[0].id, subject: '', text: '' });
 
   const all = [...TECHNIQUES, ...custom];
@@ -72,16 +71,13 @@ export default function StudyView() {
       return { ...s, favorites: favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id] };
     });
 
-  const addCustom = () => {
-    const name = window.prompt('Nombre de tu técnica personalizada:');
-    if (!name?.trim()) return;
-    const desc = window.prompt('Descripción breve:') || '';
+  const addCustom = ({ name, desc }) => {
     setCustom((c) => [
       ...c,
       {
         id: `custom_${Date.now()}`,
-        name: name.trim(),
-        desc: desc.trim(),
+        name,
+        desc,
         icon: 'ri-lightbulb-line',
         color: '#6366f1',
         bg: 'rgba(99,102,241,0.12)',
@@ -90,6 +86,8 @@ export default function StudyView() {
       },
     ]);
     setOnlyFav(false);
+    setCreating(false);
+    toast.success('Técnica personalizada añadida.');
   };
 
   const useTechnique = (id) => {
@@ -118,12 +116,12 @@ export default function StudyView() {
 
   return (
     <>
-      <div className="view-title">📚 Método de Estudio</div>
+      <div className="view-title"><i className="ri-book-open-line" /> Método de Estudio</div>
       <div className="view-subtitle">Elige técnicas, estrategias y registra tu progreso de aprendizaje.</div>
 
       <div className="study-header">
         <div>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
+          <p style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-secondary)' }}>
             {favorites.length > 0 ? (
               <>Tienes <strong style={{ color: 'var(--accent)' }}>{favorites.length}</strong> técnicas favoritas.</>
             ) : (
@@ -135,7 +133,7 @@ export default function StudyView() {
           <button className="btn-secondary" onClick={() => setOnlyFav((v) => !v)}>
             {onlyFav ? <><i className="ri-layout-grid-line" /> Ver todas</> : <><i className="ri-star-line" /> Solo favoritas</>}
           </button>
-          <button className="btn-primary" onClick={addCustom}>
+          <button className="btn-primary" onClick={() => setCreating(true)}>
             <i className="ri-add-line" /> Técnica personalizada
           </button>
         </div>
@@ -145,7 +143,7 @@ export default function StudyView() {
         {visible.length === 0 ? (
           <div className="empty-state" style={{ gridColumn: '1/-1' }}>
             <i className="ri-star-line" />
-            <p>Sin favoritas aún. Marca algunas técnicas con ⭐</p>
+            <p>Sin favoritas aún. Marca algunas técnicas con la estrella</p>
           </div>
         ) : (
           visible.map((t) => (
@@ -154,6 +152,7 @@ export default function StudyView() {
               t={t}
               favorite={favorites.includes(t.id)}
               onFavorite={() => toggleFavorite(t.id)}
+              onSteps={() => setStepsOf(t)}
               onUse={() => useTechnique(t.id)}
             />
           ))
@@ -166,7 +165,7 @@ export default function StudyView() {
         </div>
         <div className="study-notes-wrap">
           <div className="note-form-card">
-            <h3 style={{ fontSize: '0.875rem', fontWeight: 600, marginBottom: 14 }}>
+            <h3 style={{ fontSize: 'var(--fs-sm)', fontWeight: 600, marginBottom: 14 }}>
               <i className="ri-add-circle-line" style={{ color: 'var(--accent)' }} /> Nueva nota
             </h3>
             <div className="field-group" style={{ marginBottom: 10 }}>
@@ -202,7 +201,7 @@ export default function StudyView() {
           </div>
 
           <div className="notes-list-card">
-            <h3 style={{ fontSize: '0.875rem', fontWeight: 600, marginBottom: 14 }}>
+            <h3 style={{ fontSize: 'var(--fs-sm)', fontWeight: 600, marginBottom: 14 }}>
               <i className="ri-history-line" style={{ color: 'var(--accent)' }} /> Historial
             </h3>
             <div id="notes-list">
@@ -215,7 +214,7 @@ export default function StudyView() {
                 notes.slice(0, 15).map((n) => (
                   <div className="note-item" key={n.id}>
                     <div className="note-item-method">{n.method}</div>
-                    {n.subject && <div style={{ fontSize: '0.75rem', color: 'var(--accent)', marginBottom: 3 }}>{n.subject}</div>}
+                    {n.subject && <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', marginBottom: 3 }}>{n.subject}</div>}
                     <div className="note-item-text">{n.text}</div>
                     <div className="note-item-date">
                       {new Date(n.date).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
@@ -231,6 +230,8 @@ export default function StudyView() {
         </div>
       </div>
 
+      {creating && <CustomTechniqueModal onClose={() => setCreating(false)} onSave={addCustom} />}
+      {stepsOf && <StepsModal technique={stepsOf} onClose={() => setStepsOf(null)} />}
       {openMethod && <MethodModal methodId={openMethod} onClose={() => setOpenMethod(null)} />}
     </>
   );

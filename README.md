@@ -26,4 +26,5 @@ src/
 legacy/                       versión anterior (HTML/JS) conservada como referencia
 ```
 
-Las rutas usan `HashRouter` (`/#/dashboard`), por lo que funciona en cualquier hosting estático sin configuración extra.
+Las rutas usan `BrowserRouter` (`/dashboard`), así que el hosting debe devolver `index.html` en cualquier ruta.
+En Netlify lo resuelve `public/_redirects`; otros hostings necesitan una regla equivalente.

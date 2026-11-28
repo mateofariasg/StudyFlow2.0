@@ -94,7 +94,8 @@ export function TimerProvider({ children }) {
 
       if (prefs.pomodoro) {
         addNotification({
-          title: '🍅 Pomodoro completado',
+          title: 'Pomodoro completado',
+          icon: 'ri-timer-flash-line',
           msg: `Completaste ${mins} minutos de estudio. ¡Excelente! Es hora de descansar.`,
           urgency: 4,
         });
@@ -103,7 +104,8 @@ export function TimerProvider({ children }) {
     } else {
       if (prefs.pomodoro) {
         addNotification({
-          title: '⏰ Descanso terminado',
+          title: 'Descanso terminado',
+          icon: 'ri-alarm-line',
           msg: 'El descanso ha terminado. ¿Listo para otro pomodoro?',
           urgency: 3,
         });

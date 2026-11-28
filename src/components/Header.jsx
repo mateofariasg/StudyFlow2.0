@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useNotifications } from '../context/NotificationsContext.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
 import { VIEW_TITLES } from '../config/nav.js';
 
 export default function Header({ onToggleSidebar, onToggleNotifications }) {
   const { user } = useAuth();
   const { unreadCount } = useNotifications();
+  const { theme, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -39,6 +41,7 @@ export default function Header({ onToggleSidebar, onToggleNotifications }) {
   };
 
   const initial = user?.name ? user.name[0].toUpperCase() : '?';
+  const themeLabel = theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
 
   return (
     <header className="content-header">
@@ -62,6 +65,16 @@ export default function Header({ onToggleSidebar, onToggleNotifications }) {
             onChange={handleSearch}
           />
         </div>
+        <button
+          type="button"
+          className="icon-btn"
+          id="themeBtn"
+          title={themeLabel}
+          aria-label={themeLabel}
+          onClick={toggleTheme}
+        >
+          <i className={theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line'} />
+        </button>
         <div className="notif-wrap">
           <button className="icon-btn notif-btn" id="notifBtn" title="Notificaciones" onClick={onToggleNotifications}>
             <i className="ri-notification-3-line" />
@@ -70,7 +83,9 @@ export default function Header({ onToggleSidebar, onToggleNotifications }) {
             </span>
           </button>
         </div>
-        <div className="header-avatar" id="header-avatar">{initial}</div>
+        <Link to="/settings" className="header-avatar" id="header-avatar" title="Configuración" aria-label="Ir a Configuración">
+          {initial}
+        </Link>
       </div>
     </header>
   );

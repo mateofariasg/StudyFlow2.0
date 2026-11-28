@@ -49,7 +49,7 @@ export default function MindmapTemplate({ onSaved }) {
         Organiza ideas conectadas desde un concepto central. Versión funcional basada en tarjetas conectadas.
       </div>
       <div className="mt-field">
-        <label>🎯 Nodo central</label>
+        <label><i className="ri-focus-3-line" /> Nodo central</label>
         <input
           id="mm-central"
           className="field-input"

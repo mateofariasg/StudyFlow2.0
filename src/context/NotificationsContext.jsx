@@ -6,6 +6,7 @@ const FIRED_KEY = 'sf_notif_fired';
 const PREFS_KEY = 'sf_notif_prefs';
 const MAX_ITEMS = 50;
 const DAY_MS = 24 * 3600000;
+const LEADING_EMOJI = /^(?:\p{Extended_Pictographic}\uFE0F?\s*)+/u;
 
 const NotificationsContext = createContext(null);
 
@@ -38,7 +39,10 @@ const THRESHOLDS = [
 export function NotificationsProvider({ children }) {
   const { tasks } = useTasks();
 
-  const [list, setList] = useState(() => readJSON(LIST_KEY, []));
+  const [list, setList] = useState(() =>
+    // Quita los emojis de los avisos guardados por versiones anteriores.
+    readJSON(LIST_KEY, []).map((n) => ({ ...n, title: String(n.title).replace(LEADING_EMOJI, '') })),
+  );
   const [prefs, setPrefsState] = useState(() => ({ tasks: true, pomodoro: true, ...readJSON(PREFS_KEY, {}) }));
 
   const listRef = useRef(list);
@@ -56,8 +60,7 @@ export function NotificationsProvider({ children }) {
   const pushBrowserNotif = (title, msg, urgency) => {
     if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
     try {
-      const icons = { 1: '🔴', 2: '🟠', 3: '🟡', 4: '🟢' };
-      new Notification(`${icons[urgency] || '🔔'} ${title}`, {
+      new Notification(title, {
         body: msg,
         tag: `sf-${urgency}-${Date.now()}`,
       });
@@ -108,7 +111,7 @@ export function NotificationsProvider({ children }) {
       const fireKey = `${task._id}:${match.key}`;
       if (fired[fireKey]) return;
 
-      add({ title: '🔔 Recordatorio de Tarea', msg: match.text(task), urgency: match.urgency, taskId: task._id });
+      add({ title: 'Recordatorio de Tarea', msg: match.text(task), urgency: match.urgency, taskId: task._id });
       fired[fireKey] = now;
       changed = true;
     });

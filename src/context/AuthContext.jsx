@@ -1,11 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import * as api from '../services/api.js';
+import { useConfirm } from './ConfirmContext.jsx';
 
 const AuthContext = createContext(null);
 
 const STAT_KEYS = ['minutes', 'pomodoros', 'sessions', 'xp'];
 
 export function AuthProvider({ children }) {
+  const confirm = useConfirm();
   const [user, setUser] = useState(() => (api.isLoggedIn() ? api.getUser() : null));
   const loggedIn = !!user;
 
@@ -38,9 +40,15 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  const confirmLogout = useCallback(() => {
-    if (window.confirm('¿Cerrar sesión?')) logout();
-  }, [logout]);
+  const confirmLogout = useCallback(async () => {
+    const ok = await confirm({
+      title: 'Cerrar sesión',
+      message: '¿Quieres salir de tu cuenta?',
+      confirmLabel: 'Salir',
+      icon: 'ri-logout-box-r-line',
+    });
+    if (ok) logout();
+  }, [confirm, logout]);
 
   const updateProfile = useCallback(async (data) => {
     await api.updateProfile(data);

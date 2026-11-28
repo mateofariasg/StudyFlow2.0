@@ -2,12 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import * as api from '../services/api.js';
 import { useAuth } from './AuthContext.jsx';
 import { useToast } from './ToastContext.jsx';
+import { useConfirm } from './ConfirmContext.jsx';
 
 const TasksContext = createContext(null);
 
 export function TasksProvider({ children }) {
   const { isLoggedIn } = useAuth();
   const toast = useToast();
+  const confirm = useConfirm();
 
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(isLoggedIn);
@@ -40,7 +42,11 @@ export function TasksProvider({ children }) {
     }
   }, [isLoggedIn, load]);
 
-  const openTaskModal = useCallback((taskId = null) => setModal({ open: true, taskId }), []);
+  // `day` (opcional) rellena la fecha de entrega al crear una tarea desde el calendario.
+  const openTaskModal = useCallback(
+    (taskId = null, day = null) => setModal({ open: true, taskId, day }),
+    [],
+  );
   const closeTaskModal = useCallback(() => setModal({ open: false, taskId: null }), []);
 
   const saveTask = useCallback(
@@ -95,7 +101,11 @@ export function TasksProvider({ children }) {
     async (id) => {
       const task = tasksRef.current.find((t) => t._id === id);
       if (!task) return;
-      if (!window.confirm(`¿Eliminar "${task.text}"?`)) return;
+      const ok = await confirm({
+        title: 'Eliminar tarea',
+        message: `¿Eliminar "${task.text}"? Esta acción no se puede deshacer.`,
+      });
+      if (!ok) return;
       try {
         const data = await api.deleteTask(id);
         if (data.success) {
@@ -106,7 +116,7 @@ export function TasksProvider({ children }) {
         toast.error(`No se pudo eliminar: ${e.message}`);
       }
     },
-    [toast],
+    [confirm, toast],
   );
 
   const value = useMemo(

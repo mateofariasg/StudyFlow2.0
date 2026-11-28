@@ -19,7 +19,7 @@ function TaskItem({ task }) {
         <div className={`task-name ${task.done ? 'done-text' : ''}`}>{task.text}</div>
         <div className="task-meta">
           <span className={`task-badge badge-${task.priority}`}>{task.priority}</span>
-          {task.subject && <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{task.subject}</span>}
+          {task.subject && <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text-muted)' }}>{task.subject}</span>}
           {due && (
             <span className={`task-due ${due.cls}`}>
               <i className="ri-time-line" />{due.label}

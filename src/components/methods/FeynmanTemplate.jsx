@@ -27,7 +27,7 @@ export default function FeynmanTemplate({ onSaved }) {
         Aprende explicando con tus propias palabras. Si no puedes explicarlo simple, aún no lo entiendes.
       </div>
       <div className="mt-field">
-        <label>1️⃣ Concepto a estudiar</label>
+        <label>1. Concepto a estudiar</label>
         <input
           id="fey-concept"
           className="field-input"
@@ -37,7 +37,7 @@ export default function FeynmanTemplate({ onSaved }) {
         />
       </div>
       <div className="mt-field">
-        <label>2️⃣ Explícalo como si enseñaras a un niño</label>
+        <label>2. Explícalo como si enseñaras a un niño</label>
         <textarea
           id="fey-explain"
           className="field-input"
@@ -49,7 +49,7 @@ export default function FeynmanTemplate({ onSaved }) {
       </div>
       <div className="mt-field">
         <label>
-          3️⃣ Detecta vacíos de conocimiento{' '}
+          3. Detecta vacíos de conocimiento{' '}
           <button type="button" className="mt-add-btn" id="fey-add-gap" onClick={addGap}>
             <i className="ri-add-line" /> Añadir
           </button>
@@ -76,7 +76,7 @@ export default function FeynmanTemplate({ onSaved }) {
         </div>
       </div>
       <div className="mt-field">
-        <label>4️⃣ Explicación final mejorada</label>
+        <label>4. Explicación final mejorada</label>
         <textarea
           id="fey-final"
           className="field-input"

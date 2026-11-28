@@ -23,7 +23,7 @@ export default function MethodModal({ methodId, onClose }) {
   const [flash, setFlash] = useState(false);
   const flashTimer = useRef(null);
 
-  const meta = METHOD_META[methodId] || { emoji: '📚', name: 'Método' };
+  const meta = METHOD_META[methodId] || { icon: 'ri-book-open-line', name: 'Método' };
   const Template = TEMPLATES[methodId];
 
   // Aviso al abrir (una sola vez por apertura).
@@ -52,7 +52,7 @@ export default function MethodModal({ methodId, onClose }) {
       <div className="method-template-card">
         <div className="method-template-header">
           <h3 id="method-template-title">
-            <span style={{ fontSize: '1.3rem' }}>{meta.emoji}</span> {meta.name}
+            <i className={meta.icon} style={{ fontSize: '1.2rem', color: 'var(--accent)' }} /> {meta.name}
           </h3>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span className={`method-saved-badge${flash ? ' flash' : ''}`} id="method-saved-badge">

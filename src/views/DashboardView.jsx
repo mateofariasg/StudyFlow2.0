@@ -107,11 +107,11 @@ export default function DashboardView() {
             <div id="dash-tasks-list">
               <TaskList tasks={listTasks} />
             </div>
-            <div style={{ marginTop: 12, textAlign: 'center' }}>
+            <div style={{ marginTop: 12, textAlign: 'right' }}>
               <button
                 className="btn-secondary"
                 id="dash-see-all"
-                style={{ fontSize: '0.8rem', padding: '7px 20px', width: '100%' }}
+                style={{ fontSize: '0.8rem', padding: '7px 20px' }}
                 onClick={() => navigate('/planner')}
               >
                 Ver todas las tareas <i className="ri-arrow-right-line" />
@@ -122,7 +122,7 @@ export default function DashboardView() {
           <div className="card">
             <div className="card-header">
               <h2><i className="ri-bar-chart-grouped-line" /> Progreso Semanal</h2>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Tareas completadas</span>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text-muted)' }}>Tareas completadas</span>
             </div>
             <div className="week-bars" id="week-bars-container">
               {week.map((d) => (
@@ -195,7 +195,7 @@ export default function DashboardView() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ fontSize: '2.2rem' }}>🎓</div>
+              <div className="stat-icon si-purple"><i className="ri-graduation-cap-line" /></div>
               <div>
                 <div style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: 4 }}>
                   {firstName ? `¡Hola, ${firstName}!` : '¡Bienvenido!'}
@@ -207,7 +207,7 @@ export default function DashboardView() {
                       Tienes <strong style={{ color: 'var(--yellow)' }}>{pending.length} tareas</strong> pendientes.
                     </>
                   ) : (
-                    '¡Todas las tareas al día! 🎉'
+                    '¡Todas las tareas al día!'
                   )}
                 </div>
               </div>

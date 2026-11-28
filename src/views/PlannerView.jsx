@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTasks } from '../context/TasksContext.jsx';
+import DayTasksModal from '../components/DayTasksModal.jsx';
 import { addMonths, dateKey, todayKey, weekRange } from '../utils/dates.js';
 
 const WEEKDAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const PRIORITY_COLORS = { alta: 'var(--red)', media: 'var(--yellow)', baja: 'var(--green)' };
+const MAX_PER_DAY = 3; // tareas visibles en cada celda del mes
+const MODES = [['day', 'Día'], ['week', 'Semana'], ['month', 'Mes']];
 
 const tasksOn = (tasks, key) => tasks.filter((t) => t.dueDate && dateKey(t.dueDate) === key);
 
@@ -49,7 +52,7 @@ function PlannerTaskRow({ task }) {
 function DaySection({ date, tasks, today }) {
   const isToday = dateKey(date) === today;
   const label = isToday
-    ? '📍 Hoy'
+    ? <><i className="ri-map-pin-line" /> Hoy</>
     : date.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'short' });
 
   return (
@@ -68,7 +71,7 @@ function DaySection({ date, tasks, today }) {
   );
 }
 
-function MonthGrid({ date, tasks }) {
+function MonthGrid({ date, tasks, onSelectDay }) {
   const year = date.getFullYear();
   const month = date.getMonth();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -87,16 +90,26 @@ function MonthGrid({ date, tasks }) {
           const d = i + 1;
           const key = `${year}-${pad(month + 1)}-${pad(d)}`;
           const dayTasks = tasksOn(tasks, key);
+          const dayDate = new Date(year, month, d);
+          const count = dayTasks.length;
           return (
-            <div className={`cal-day${key === today ? ' today' : ''}`} key={key} data-date={key}>
-              <div className="cal-day-num">{d}</div>
-              {dayTasks.slice(0, 3).map((t) => (
-                <span className="cal-dot" key={t._id} style={{ background: PRIORITY_COLORS[t.priority] || 'var(--accent)' }} />
+            <button
+              type="button"
+              className={`cal-day${key === today ? ' today' : ''}`}
+              key={key}
+              data-date={key}
+              aria-label={`${d}: ${count} ${count === 1 ? 'tarea' : 'tareas'}`}
+              onClick={() => onSelectDay(dayDate)}
+            >
+              <span className="cal-day-num">{d}</span>
+              {dayTasks.slice(0, MAX_PER_DAY).map((t) => (
+                <span className="cal-task" key={t._id} title={t.text}>
+                  <span className="cal-dot" style={{ background: PRIORITY_COLORS[t.priority] || 'var(--accent)' }} />
+                  <span className={`cal-task-title${t.done ? ' done-text' : ''}`}>{t.text}</span>
+                </span>
               ))}
-              {dayTasks.length > 3 && (
-                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>+{dayTasks.length - 3}</div>
-              )}
-            </div>
+              {count > MAX_PER_DAY && <span className="cal-more">+{count - MAX_PER_DAY} más</span>}
+            </button>
           );
         })}
       </div>
@@ -111,6 +124,7 @@ export default function PlannerView() {
   const [mode, setMode] = useState('week'); // 'day' | 'week' | 'month'
   const [current, setCurrent] = useState(() => new Date());
   const [priority, setPriority] = useState('');
+  const [selectedDay, setSelectedDay] = useState(null); // día abierto en el modal
 
   // El texto de búsqueda vive en la URL (?q=) para que el buscador del encabezado lo comparta.
   const search = params.get('q') || '';
@@ -138,7 +152,7 @@ export default function PlannerView() {
 
   if (mode === 'month') {
     label = current.toLocaleDateString('es-EC', { month: 'long', year: 'numeric' });
-    content = <MonthGrid date={current} tasks={filtered} />;
+    content = <MonthGrid date={current} tasks={filtered} onSelectDay={setSelectedDay} />;
   } else if (mode === 'week') {
     const { start, end } = weekRange(current);
     label = `${start.toLocaleDateString('es-EC', { day: 'numeric', month: 'short' })} – ${end.toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: 'numeric' })}`;
@@ -165,13 +179,20 @@ export default function PlannerView() {
 
   return (
     <>
-      <div className="view-title">📅 Planificador Inteligente</div>
+      <div className="view-title"><i className="ri-calendar-2-line" /> Planificador Inteligente</div>
       <div className="view-subtitle">Organiza tus tareas, visualiza tu agenda.</div>
 
       <div className="planner-toolbar">
-        <div className="view-tabs">
-          {[['day', 'Día'], ['week', 'Semana'], ['month', 'Mes']].map(([id, text]) => (
-            <button key={id} className={`vtab ${mode === id ? 'active' : ''}`} onClick={() => setMode(id)}>
+        {/* --active mueve la píldora (ver .sliding-tabs) */}
+        <div className="view-tabs sliding-tabs" style={{ '--tabs': MODES.length, '--active': MODES.findIndex(([id]) => id === mode) }}>
+          {MODES.map(([id, text]) => (
+            <button
+              key={id}
+              type="button"
+              className={`vtab ${mode === id ? 'active' : ''}`}
+              aria-pressed={mode === id}
+              onClick={() => setMode(id)}
+            >
               {text}
             </button>
           ))}
@@ -186,14 +207,14 @@ export default function PlannerView() {
         <div className="planner-filters">
           <select id="filter-priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
             <option value="">Todas las prioridades</option>
-            <option value="alta">🔴 Alta</option>
-            <option value="media">🟡 Media</option>
-            <option value="baja">🟢 Baja</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
           </select>
           <input
             type="text"
             id="planner-search"
-            placeholder="🔍 Buscar tarea..."
+            placeholder="Buscar tarea..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -205,6 +226,14 @@ export default function PlannerView() {
       </div>
 
       <div id="planner-content">{content}</div>
+
+      {selectedDay && (
+        <DayTasksModal
+          date={selectedDay}
+          tasks={tasksOn(filtered, dateKey(selectedDay))}
+          onClose={() => setSelectedDay(null)}
+        />
+      )}
     </>
   );
 }

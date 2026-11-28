@@ -24,11 +24,11 @@ export default function RecallTemplate({ onSaved }) {
         Cierra el libro y escribe lo que recuerdas. Luego compara y corrige. Refuerza las conexiones neuronales.
       </div>
       <div className="mt-field">
-        <label>📚 Tema estudiado</label>
+        <label><i className="ri-book-open-line" /> Tema estudiado</label>
         <input id="rec-topic" className="field-input" placeholder="Ej: Las leyes de Newton" {...bind('topic')} />
       </div>
       <div className="mt-field">
-        <label>🧠 Lo que recuerdo (sin mirar apuntes)</label>
+        <label><i className="ri-brain-line" /> Lo que recuerdo (sin mirar apuntes)</label>
         <textarea
           id="rec-remember"
           className="field-input"
@@ -39,7 +39,7 @@ export default function RecallTemplate({ onSaved }) {
       </div>
       <div className="recall-two-col">
         <div className="mt-field">
-          <label>❌ Lo que olvidé</label>
+          <label><i className="ri-close-circle-line" /> Lo que olvidé</label>
           <textarea
             id="rec-forgot"
             className="field-input"
@@ -49,7 +49,7 @@ export default function RecallTemplate({ onSaved }) {
           />
         </div>
         <div className="mt-field">
-          <label>✏️ Corrección</label>
+          <label><i className="ri-pencil-line" /> Corrección</label>
           <textarea
             id="rec-correction"
             className="field-input"
@@ -60,7 +60,7 @@ export default function RecallTemplate({ onSaved }) {
         </div>
       </div>
       <div className="mt-field">
-        <label>🏁 Resultado final (resumen)</label>
+        <label><i className="ri-flag-line" /> Resultado final (resumen)</label>
         <textarea
           id="rec-result"
           className="field-input"

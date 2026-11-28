@@ -103,10 +103,10 @@ export const TECHNIQUES = [
 export const TEMPLATE_IDS = TECHNIQUES.map((t) => t.id);
 
 export const METHOD_META = {
-  pomodoro: { emoji: '🍅', name: 'Técnica Pomodoro' },
-  feynman: { emoji: '💡', name: 'Método Feynman' },
-  cornell: { emoji: '📝', name: 'Apuntes Cornell' },
-  mindmap: { emoji: '🧠', name: 'Mapa Mental' },
-  spaced: { emoji: '🔄', name: 'Repetición Espaciada' },
-  recall: { emoji: '🎯', name: 'Recall Activo' },
+  pomodoro: { icon: 'ri-timer-flash-line', name: 'Técnica Pomodoro' },
+  feynman: { icon: 'ri-lightbulb-flash-line', name: 'Método Feynman' },
+  cornell: { icon: 'ri-file-list-2-line', name: 'Apuntes Cornell' },
+  mindmap: { icon: 'ri-mind-map', name: 'Mapa Mental' },
+  spaced: { icon: 'ri-calendar-check-line', name: 'Repetición Espaciada' },
+  recall: { icon: 'ri-brain-line', name: 'Recall Activo' },
 };

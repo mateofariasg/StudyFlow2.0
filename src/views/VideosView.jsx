@@ -3,18 +3,18 @@ const CHANNEL = 'https://www.youtube.com/pablolomeli';
 const PLAYLIST = 'https://www.youtube.com/playlist?list=PLHR3PC5gXKOFKwj974H7XLZNBiRn8SoKP';
 
 const VIDEOS = [
-  { emoji: '🧠', title: 'Técnicas de estudio para dominar cualquier tema', category: 'Técnicas', url: CHANNEL },
-  { emoji: '🧩', title: 'Técnicas de memorización y mnemotecnia', category: 'Memoria', url: CHANNEL },
-  { emoji: '📖', title: 'Lectura veloz: lee más rápido y comprende mejor', category: 'Lectura', url: CHANNEL },
-  { emoji: '🥷', title: 'Curso de técnicas de estudio (serie completa)', category: 'Curso', url: PLAYLIST },
-  { emoji: '🏋️', title: 'Gimnasia cerebral y ejercicios para la memoria', category: 'Cerebro', url: CHANNEL },
-  { emoji: '⚡', title: 'Hábitos y productividad para estudiar mejor', category: 'Productividad', url: CHANNEL },
+  { icon: 'ri-brain-line', title: 'Técnicas de estudio para dominar cualquier tema', category: 'Técnicas', url: CHANNEL },
+  { icon: 'ri-shapes-line', title: 'Técnicas de memorización y mnemotecnia', category: 'Memoria', url: CHANNEL },
+  { icon: 'ri-book-open-line', title: 'Lectura veloz: lee más rápido y comprende mejor', category: 'Lectura', url: CHANNEL },
+  { icon: 'ri-graduation-cap-line', title: 'Curso de técnicas de estudio (serie completa)', category: 'Curso', url: PLAYLIST },
+  { icon: 'ri-heart-pulse-line', title: 'Gimnasia cerebral y ejercicios para la memoria', category: 'Cerebro', url: CHANNEL },
+  { icon: 'ri-flashlight-line', title: 'Hábitos y productividad para estudiar mejor', category: 'Productividad', url: CHANNEL },
 ];
 
 export default function VideosView() {
   return (
     <>
-      <div className="view-title">🎬 Videos Educativos</div>
+      <div className="view-title"><i className="ri-play-circle-line" /> Videos Educativos</div>
       <div className="view-subtitle">
         Técnicas de estudio del canal de <strong>Pablo Lomelí</strong> — el Ninja Cerebral.
       </div>
@@ -34,7 +34,7 @@ export default function VideosView() {
         {VIDEOS.map((v) => (
           <a key={v.title} href={v.url} target="_blank" rel="noopener noreferrer" className="video-card">
             <div className="video-thumb">
-              <div className="video-thumb-bg">{v.emoji}</div>
+              <div className="video-thumb-bg"><i className={v.icon} style={{ color: 'var(--accent)' }} /></div>
               <div className="video-play-btn"><i className="ri-play-fill" /></div>
             </div>
             <div className="video-body">
@@ -46,7 +46,7 @@ export default function VideosView() {
                     color: 'var(--accent)',
                     padding: '1px 8px',
                     borderRadius: 20,
-                    fontSize: '0.65rem',
+                    fontSize: 'var(--fs-xs)',
                   }}
                 >
                   {v.category}

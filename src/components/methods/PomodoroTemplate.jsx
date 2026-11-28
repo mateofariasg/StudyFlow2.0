@@ -39,9 +39,10 @@ export default function PomodoroTemplate({ onSaved }) {
       syncStats({ minutes: CFG.work, pomodoros: 1, sessions: 1, xp: 50 });
       setPhase(isLong ? 'long' : 'short');
       setRemaining((isLong ? CFG.long : CFG.short) * 60);
-      toast.success('¡Pomodoro completado! Hora de descansar 🎉');
+      toast.success('¡Pomodoro completado! Hora de descansar');
       addNotification({
-        title: '🍅 Pomodoro completado',
+        title: 'Pomodoro completado',
+        icon: 'ri-timer-flash-line',
         msg: `${CFG.work} minutos de enfoque. Toma un descanso.`,
         urgency: 4,
       });
@@ -92,7 +93,7 @@ export default function PomodoroTemplate({ onSaved }) {
         </div>
       </div>
       <div className="mt-field">
-        <label>📋 Registro de productividad — ¿en qué trabajaste?</label>
+        <label><i className="ri-file-list-3-line" /> Registro de productividad — ¿en qué trabajaste?</label>
         <textarea
           id="ptpl-log"
           className="field-input"

@@ -31,7 +31,7 @@ export function ThemeProvider({ children }) {
       const value = next === 'light' ? 'light' : 'dark';
       if (value === theme) return;
       setThemeState(value);
-      toast.info(`Tema cambiado a ${value === 'light' ? 'modo claro ☀️' : 'modo oscuro 🌙'}`);
+      toast.info(`Tema cambiado a ${value === 'light' ? 'modo claro' : 'modo oscuro'}`);
     },
     [theme, toast],
   );

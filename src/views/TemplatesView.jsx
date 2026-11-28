@@ -5,7 +5,7 @@ const CARDS = [
     to: '/planner',
     color: '#6366f1',
     icon: 'ri-calendar-2-line',
-    title: '📅 Planificador Inteligente',
+    title: 'Planificador Inteligente',
     desc: 'Organiza tus tareas y visualiza tu agenda en vistas de día, semana y mes.',
     pills: ['Agenda Diaria', 'Vista Semanal', 'Calendario Mensual', 'Filtros'],
   },
@@ -13,7 +13,7 @@ const CARDS = [
     to: '/concentration',
     color: '#ef4444',
     icon: 'ri-focus-3-line',
-    title: '🎯 Centro de Concentración',
+    title: 'Centro de Concentración',
     desc: 'Usa la técnica Pomodoro o el cronómetro para mantener el foco y registrar tus sesiones.',
     pills: ['Pomodoro', 'Cronómetro', 'Historial de Sesiones', 'Estadísticas'],
   },
@@ -21,7 +21,7 @@ const CARDS = [
     to: '/study',
     color: '#f59e0b',
     icon: 'ri-book-open-line',
-    title: '📚 Método de Estudio',
+    title: 'Método de Estudio',
     desc: 'Explora 6 técnicas de estudio probadas, marca tus favoritas y añade notas de sesión.',
     pills: ['6 Técnicas', 'Favoritas', 'Notas', 'Técnicas Personalizadas'],
   },
@@ -29,7 +29,7 @@ const CARDS = [
     to: '/reading',
     color: '#10b981',
     icon: 'ri-book-2-line',
-    title: '📖 Reto de Lectura',
+    title: 'Reto de Lectura',
     desc: 'Establece una meta mensual de libros, registra tu progreso y lleva un historial de lecturas.',
     pills: ['Meta Mensual', 'Mis Libros', 'Progreso', 'Estadísticas'],
   },
@@ -41,7 +41,7 @@ export default function TemplatesView() {
   return (
     <>
       <div className="templates-hub-header">
-        <div className="view-title">📋 Plantillas</div>
+        <div className="view-title"><i className="ri-layout-grid-line" /> Plantillas</div>
         <div className="view-subtitle">Elige una herramienta y comienza a estudiar con más intención.</div>
       </div>
       <div className="templates-grid">

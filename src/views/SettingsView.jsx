@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import { useConfirm } from '../context/ConfirmContext.jsx';
 import { useNotifications } from '../context/NotificationsContext.jsx';
 import { useTimer } from '../context/TimerContext.jsx';
 
@@ -14,10 +15,16 @@ function Toggle({ checked, onChange }) {
   );
 }
 
+const THEMES = [
+  { id: 'dark', label: 'Oscuro', icon: 'ri-moon-line' },
+  { id: 'light', label: 'Claro', icon: 'ri-sun-line' },
+];
+
 export default function SettingsView() {
   const { user, updateProfile, confirmLogout } = useAuth();
   const { theme, setTheme } = useTheme();
   const toast = useToast();
+  const confirm = useConfirm();
   const { prefs, setPref, clear: clearNotifications } = useNotifications();
   const { clearHistory } = useTimer();
 
@@ -53,11 +60,15 @@ export default function SettingsView() {
     else toast.warning('Permiso denegado. Actívalas en la configuración del navegador.');
   };
 
-  const handleClearSessions = () => {
-    if (window.confirm('¿Limpiar historial de sesiones?')) {
-      clearHistory();
-      toast.info('Historial de sesiones limpiado.');
-    }
+  const handleClearSessions = async () => {
+    const ok = await confirm({
+      title: 'Limpiar historial',
+      message: '¿Limpiar el historial de sesiones? Esta acción no se puede deshacer.',
+      confirmLabel: 'Limpiar',
+    });
+    if (!ok) return;
+    clearHistory();
+    toast.info('Historial de sesiones limpiado.');
   };
 
   const handleClearNotifs = () => {
@@ -65,7 +76,6 @@ export default function SettingsView() {
     toast.info('Notificaciones limpiadas.');
   };
 
-  const light = theme === 'light';
   const statRow = (label, value, color = 'var(--accent)') => (
     <div className="setting-row">
       <div className="setting-info"><h4>{label}</h4></div>
@@ -75,7 +85,7 @@ export default function SettingsView() {
 
   return (
     <>
-      <div className="view-title">⚙️ Configuración</div>
+      <div className="view-title"><i className="ri-settings-4-line" /> Configuración</div>
       <div className="view-subtitle">Personaliza tu experiencia en StudyFlow+.</div>
 
       <div className="settings-grid">
@@ -106,20 +116,31 @@ export default function SettingsView() {
 
         <div className="card">
           <div className="card-header"><h3><i className="ri-palette-line" /> Apariencia</h3></div>
-          <div className="setting-row">
-            <div className="setting-info">
-              <h4>{light ? 'Modo Claro' : 'Modo Oscuro'}</h4>
-              <p>Cambia entre tema claro y oscuro. Tu preferencia se guarda.</p>
-            </div>
-            <Toggle checked={light} onChange={(on) => setTheme(on ? 'light' : 'dark')} />
-          </div>
-          <div className="theme-preview-row">
-            <button className={`theme-chip${!light ? ' active' : ''}`} onClick={() => setTheme('dark')}>
-              <span className="chip-dot dark" /> Oscuro
-            </button>
-            <button className={`theme-chip${light ? ' active' : ''}`} onClick={() => setTheme('light')}>
-              <span className="chip-dot light" /> Claro
-            </button>
+          <p className="theme-help">Elige el tema de la aplicación. Tu preferencia se guarda.</p>
+          <div className="theme-options" role="group" aria-label="Tema">
+            {THEMES.map(({ id, label, icon }) => (
+              <button
+                key={id}
+                type="button"
+                className={`theme-option${theme === id ? ' active' : ''}`}
+                aria-pressed={theme === id}
+                onClick={() => setTheme(id)}
+              >
+                {/* Miniatura de la app con los colores de ese tema */}
+                <span className={`theme-preview ${id}`} aria-hidden="true">
+                  <span className="tp-sidebar" />
+                  <span className="tp-content">
+                    <span className="tp-line" />
+                    <span className="tp-card" />
+                    <span className="tp-card" />
+                  </span>
+                </span>
+                <span className="theme-option-label">
+                  <i className={icon} /> {label}
+                  {theme === id && <i className="ri-checkbox-circle-line theme-check" />}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
